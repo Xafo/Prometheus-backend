@@ -1,0 +1,413 @@
+{
+  "catalogo": {
+    "campos": [
+      {
+        "codigo": "TIPO_VEHICULO",
+        "etiqueta": "Tipo de vehículo",
+        "tipoDato": "Lista",
+        "lista": "TIPO_VEHICULO",
+        "valorMinimo": null,
+        "valorMaximo": null,
+        "activo": true
+      },
+      {
+        "codigo": "SUMA_ASEGURADA",
+        "etiqueta": "Suma asegurada",
+        "tipoDato": "Numero",
+        "lista": null,
+        "valorMinimo": 1,
+        "valorMaximo": 99999999,
+        "activo": true
+      },
+      {
+        "codigo": "MARCA",
+        "etiqueta": "Marca",
+        "tipoDato": "Texto",
+        "lista": null,
+        "valorMinimo": null,
+        "valorMaximo": null,
+        "activo": true
+      },
+      {
+        "codigo": "MODELO",
+        "etiqueta": "Modelo",
+        "tipoDato": "Texto",
+        "lista": null,
+        "valorMinimo": null,
+        "valorMaximo": null,
+        "activo": true
+      },
+      {
+        "codigo": "ANIO",
+        "etiqueta": "Año del vehículo",
+        "tipoDato": "Numero",
+        "lista": null,
+        "valorMinimo": 1980,
+        "valorMaximo": null,
+        "activo": true
+      },
+      {
+        "codigo": "COLOR_VEHICULO",
+        "etiqueta": "Color de vehículo",
+        "tipoDato": "Lista",
+        "lista": "COLOR_VEHICULO",
+        "valorMinimo": null,
+        "valorMaximo": null,
+        "activo": true
+      },
+      {
+        "codigo": "PLACA",
+        "etiqueta": "Número de placa",
+        "tipoDato": "Texto",
+        "lista": null,
+        "valorMinimo": null,
+        "valorMaximo": null,
+        "activo": true
+      }
+    ],
+    "listas": [
+      {
+        "codigo": "TIPO_VEHICULO",
+        "nombre": "Tipo de vehículo",
+        "activo": true,
+        "items": [
+          {
+            "codigo": "TURISMO",
+            "etiqueta": "Turismo",
+            "orden": 1,
+            "activo": true
+          },
+          {
+            "codigo": "CAMIONETA",
+            "etiqueta": "Camioneta",
+            "orden": 2,
+            "activo": true
+          },
+          {
+            "codigo": "PICKUP",
+            "etiqueta": "Pick up",
+            "orden": 3,
+            "activo": true
+          },
+          {
+            "codigo": "PANEL",
+            "etiqueta": "Panel",
+            "orden": 4,
+            "activo": true
+          },
+          {
+            "codigo": "MICROBUS",
+            "etiqueta": "Microbús",
+            "orden": 5,
+            "activo": true
+          },
+          {
+            "codigo": "CAMION",
+            "etiqueta": "Camión",
+            "orden": 6,
+            "activo": true
+          },
+          {
+            "codigo": "CABEZAL",
+            "etiqueta": "Cabezal",
+            "orden": 7,
+            "activo": true
+          }
+        ]
+      },
+      {
+        "codigo": "COLOR_VEHICULO",
+        "nombre": "Color de vehículo",
+        "activo": true,
+        "items": [
+          {
+            "codigo": "BLANCO",
+            "etiqueta": "Blanco",
+            "orden": 1,
+            "activo": true
+          },
+          {
+            "codigo": "NEGRO",
+            "etiqueta": "Negro",
+            "orden": 2,
+            "activo": true
+          },
+          {
+            "codigo": "GRIS",
+            "etiqueta": "Gris",
+            "orden": 3,
+            "activo": true
+          },
+          {
+            "codigo": "ROJO",
+            "etiqueta": "Rojo",
+            "orden": 4,
+            "activo": true
+          },
+          {
+            "codigo": "AZUL",
+            "etiqueta": "Azul",
+            "orden": 5,
+            "activo": true
+          },
+          {
+            "codigo": "OTRO",
+            "etiqueta": "Otro",
+            "orden": 6,
+            "activo": true
+          }
+        ]
+      }
+    ],
+    "agrupadores": [
+      {
+        "codigo": "FICO_MAS",
+        "nombre": "Fico +"
+      }
+    ]
+  },
+  "planes": [
+    {
+      "codigo": "FICO_PLUS",
+      "nombre": "Fico Plus",
+      "descripcion": "Plan de seguro de autos Fico Plus",
+      "activo": true,
+      "agrupador": "FICO_MAS",
+      "moneda": "L",
+      "campos": [
+        {
+          "campo": "TIPO_VEHICULO",
+          "orden": 1,
+          "requerido": true,
+          "visible": true,
+          "usaTarificacion": true
+        },
+        {
+          "campo": "SUMA_ASEGURADA",
+          "orden": 2,
+          "requerido": true,
+          "visible": true,
+          "usaTarificacion": true
+        },
+        {
+          "campo": "MARCA",
+          "orden": 3,
+          "requerido": true,
+          "visible": true,
+          "usaTarificacion": false
+        },
+        {
+          "campo": "MODELO",
+          "orden": 4,
+          "requerido": true,
+          "visible": true,
+          "usaTarificacion": false
+        },
+        {
+          "campo": "ANIO",
+          "orden": 5,
+          "requerido": true,
+          "visible": true,
+          "usaTarificacion": false
+        },
+        {
+          "campo": "COLOR_VEHICULO",
+          "orden": 6,
+          "requerido": false,
+          "visible": true,
+          "usaTarificacion": false
+        },
+        {
+          "campo": "PLACA",
+          "orden": 7,
+          "requerido": false,
+          "visible": true,
+          "usaTarificacion": false
+        }
+      ],
+      "tarifas": [
+        {
+          "numero": 1,
+          "estado": "Publicada",
+          "creadaPor": "semilla",
+          "publicadaPor": "semilla",
+          "pasos": [
+            {
+              "orden": 1,
+              "tipoPaso": "TablaTasas",
+              "descripcion": "Prima neta según tipo de vehículo",
+              "campoLookup": "TIPO_VEHICULO",
+              "campoBase": "SUMA_ASEGURADA",
+              "tabla": [
+                {
+                  "clave": "TURISMO",
+                  "tasa": 0.03
+                },
+                {
+                  "clave": "CAMIONETA",
+                  "tasa": 0.0232
+                },
+                {
+                  "clave": "PICKUP",
+                  "tasa": 0.0255
+                },
+                {
+                  "clave": "PANEL",
+                  "tasa": 0.027
+                },
+                {
+                  "clave": "MICROBUS",
+                  "tasa": 0.0265
+                },
+                {
+                  "clave": "CAMION",
+                  "tasa": 0.0275
+                },
+                {
+                  "clave": "CABEZAL",
+                  "tasa": 0.038
+                }
+              ]
+            },
+            {
+              "orden": 2,
+              "tipoPaso": "Recargo",
+              "descripcion": "Impuesto sobre la prima",
+              "accion": "Porcentaje",
+              "monto": 15,
+              "aplicaSobre": "PrimaNeta"
+            },
+            {
+              "orden": 3,
+              "tipoPaso": "Recargo",
+              "descripcion": "Gastos de emisión",
+              "accion": "Sumar",
+              "monto": 350
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "AUTOS",
+      "nombre": "Autos",
+      "descripcion": "Plan de seguro de autos",
+      "activo": true,
+      "agrupador": "FICO_MAS",
+      "moneda": "L",
+      "campos": [
+        {
+          "campo": "TIPO_VEHICULO",
+          "orden": 1,
+          "requerido": true,
+          "visible": true,
+          "usaTarificacion": true
+        },
+        {
+          "campo": "SUMA_ASEGURADA",
+          "orden": 2,
+          "requerido": true,
+          "visible": true,
+          "usaTarificacion": true
+        },
+        {
+          "campo": "MARCA",
+          "orden": 3,
+          "requerido": true,
+          "visible": true,
+          "usaTarificacion": false
+        },
+        {
+          "campo": "MODELO",
+          "orden": 4,
+          "requerido": true,
+          "visible": true,
+          "usaTarificacion": false
+        },
+        {
+          "campo": "ANIO",
+          "orden": 5,
+          "requerido": true,
+          "visible": true,
+          "usaTarificacion": false
+        },
+        {
+          "campo": "COLOR_VEHICULO",
+          "orden": 6,
+          "requerido": false,
+          "visible": true,
+          "usaTarificacion": false
+        },
+        {
+          "campo": "PLACA",
+          "orden": 7,
+          "requerido": false,
+          "visible": true,
+          "usaTarificacion": false
+        }
+      ],
+      "tarifas": [
+        {
+          "numero": 1,
+          "estado": "Publicada",
+          "creadaPor": "semilla",
+          "publicadaPor": "semilla",
+          "pasos": [
+            {
+              "orden": 1,
+              "tipoPaso": "TablaTasas",
+              "descripcion": "Prima neta según tipo de vehículo",
+              "campoLookup": "TIPO_VEHICULO",
+              "campoBase": "SUMA_ASEGURADA",
+              "tabla": [
+                {
+                  "clave": "TURISMO",
+                  "tasa": 0.0285
+                },
+                {
+                  "clave": "CAMIONETA",
+                  "tasa": 0.023
+                },
+                {
+                  "clave": "PICKUP",
+                  "tasa": 0.023
+                },
+                {
+                  "clave": "PANEL",
+                  "tasa": 0.027
+                },
+                {
+                  "clave": "MICROBUS",
+                  "tasa": 0.027
+                },
+                {
+                  "clave": "CAMION",
+                  "tasa": 0.0295
+                },
+                {
+                  "clave": "CABEZAL",
+                  "tasa": 0.038
+                }
+              ]
+            },
+            {
+              "orden": 2,
+              "tipoPaso": "Recargo",
+              "descripcion": "Impuesto sobre la prima",
+              "accion": "Porcentaje",
+              "monto": 15,
+              "aplicaSobre": "PrimaNeta"
+            },
+            {
+              "orden": 3,
+              "tipoPaso": "Recargo",
+              "descripcion": "Gastos de emisión",
+              "accion": "Sumar",
+              "monto": 350
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

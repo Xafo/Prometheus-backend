@@ -1,0 +1,14 @@
+spring:
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+server:
+  servlet:
+    session:
+      cookie:
+        secure: false
+ARTEMISA_CIFRADO_LLAVE: 1
+ARTEMISA_CIFRADO_PREFIJO: S
+ARTEMISA_EMISOR_HABILITADO: true
+ARTEMISA_EMISOR_OMERHSA_HABILITADO: true
+ARTEMISA_COTIZADOR_PUBLICO_ADMINISTRADORES: inter.demo
+ARTEMISA_COTIZADOR_PUBLICO_CARPETA: datos/cotizador-publico-simulado

@@ -1,0 +1,32 @@
+server:
+  address: 127.0.0.1
+  port: 8080
+  forward-headers-strategy: ${ARTEMISA_PROXY_ESTRATEGIA:none}
+  tomcat:
+    remoteip:
+      internal-proxies: '127\.0\.0\.1|::1|0:0:0:0:0:0:0:1'
+  servlet:
+    session:
+      cookie:
+        name: artemisa.sesion
+        path: ${ARTEMISA_RUTA_COOKIE:/}
+        http-only: true
+        same-site: strict
+        secure: ${ARTEMISA_COOKIE_SEGURA:true}
+spring:
+  datasource:
+    url: ${ARTEMISA_ORACLE_URL}
+    username: ${ARTEMISA_ORACLE_USUARIO}
+    password: ${ARTEMISA_ORACLE_CLAVE}
+    hikari:
+      connection-init-sql: >-
+        BEGIN
+          EXECUTE IMMEDIATE 'ALTER SESSION SET NLS_DATE_FORMAT = ''DD/MM/RRRR''';
+          EXECUTE IMMEDIATE 'ALTER SESSION SET NLS_NUMERIC_CHARACTERS = ''.,''';
+        END;
+  jdbc:
+    template:
+      query-timeout: 30s
+  mvc:
+    problemdetails:
+      enabled: true

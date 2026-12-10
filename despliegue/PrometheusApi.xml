@@ -1,0 +1,11 @@
+<service>
+  <id>PrometheusApi</id>
+  <name>Prometheus API</name>
+  <description>API Spring Boot de Prometheus</description>
+  <executable>%JAVA_HOME%\bin\java.exe</executable>
+  <arguments>-jar "%BASE%\artemisa-api-0.1.0-SNAPSHOT.jar"</arguments>
+  <workingdirectory>%BASE%</workingdirectory>
+  <env name="ARTEMISA_RUTA_COOKIE" value="/Prometheus/" />
+  <env name="ARTEMISA_COOKIE_SEGURA" value="true" />
+  <log mode="roll" />
+</service>
